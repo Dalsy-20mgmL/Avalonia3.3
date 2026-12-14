@@ -1,0 +1,57 @@
+
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Formulario.App"
+             RequestedThemeVariant="Light">
+
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="BrushPrimario" Color="#1F4E79"/>
+                    <SolidColorBrush x:Key="BrushTextoSobrePrimario" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="BrushFondo" Color="#F3F6FA"/>
+                    <SolidColorBrush x:Key="BrushTarjeta" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="BrushTexto" Color="#1F2933"/>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="BrushPrimario" Color="#6CB0F0"/>
+                    <SolidColorBrush x:Key="BrushTextoSobrePrimario" Color="#0F2438"/>
+                    <SolidColorBrush x:Key="BrushFondo" Color="#1B1F24"/>
+                    <SolidColorBrush x:Key="BrushTarjeta" Color="#262B32"/>
+                    <SolidColorBrush x:Key="BrushTexto" Color="#E6EAF0"/>
+                </ResourceDictionary>
+
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Button.primario">
+            <Setter Property="Background" Value="{DynamicResource BrushPrimario}"/>
+            <Setter Property="Foreground" Value="{DynamicResource BrushTextoSobrePrimario}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,8"/>
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="{DynamicResource BrushTarjeta}"/>
+            <Setter Property="Foreground" Value="{DynamicResource BrushTexto}"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="8"/>
+        </Style>
+
+        <Style Selector="TextBlock.encabezado">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource BrushPrimario}"/>
+        </Style>
+
+    </Application.Styles>
+</Application>

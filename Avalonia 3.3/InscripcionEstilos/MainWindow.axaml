@@ -1,0 +1,391 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controles="using:Formulario.Controles"
+        x:Class="Formulario.MainWindow"
+        Title="Inscripción al curso"
+        Width="760"
+        Height="760"
+        d:DesignWidth="760"
+        d:DesignHeight="760"
+        MinWidth="560"
+        MinHeight="480"
+        MaxWidth="760"
+        MaxHeight="760"
+        Background="{DynamicResource BrushFondo}">
+
+    <Window.Styles>
+
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource BrushTexto}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style Selector="TextBox">
+            <Setter Property="MinHeight" Value="35"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style Selector="ComboBox">
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <Style Selector="Button">
+            <Setter Property="MinWidth" Value="120"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="15,5"/>
+        </Style>
+
+        <Style Selector="CheckBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="3,5"/>
+        </Style>
+
+        <Style Selector="RadioButton">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- CABECERA -->
+
+        <Border Grid.Row="0"
+                Background="{DynamicResource BrushPrimario}"
+                Padding="25,15">
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <StackPanel Grid.Column="0" Spacing="3">
+
+                    <TextBlock x:Name="TituloFormulario"
+                               Text="Inscripción al curso"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource BrushTextoSobrePrimario}"/>
+
+                    <TextBlock Text="IES El Majuelo · Formación complementaria"
+                               FontSize="15"
+                               Foreground="{DynamicResource BrushTextoSobrePrimario}"/>
+
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Spacing="8">
+
+                    <TextBlock Text="Tema oscuro"
+                               Foreground="{DynamicResource BrushTextoSobrePrimario}"/>
+
+                    <ToggleSwitch x:Name="TemaOscuroSwitch"
+                                  IsCheckedChanged="TemaOscuroSwitch_IsCheckedChanged"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+
+        <!-- CONTENIDO DESPLAZABLE -->
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel x:Name="PanelFormulario"
+                        Margin="20"
+                        Spacing="15">
+
+                <!-- DATOS PERSONALES -->
+
+                <Border Background="{DynamicResource BrushTarjeta}"
+                        BorderBrush="#CFD8E2"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="18">
+
+                    <StackPanel Spacing="12">
+
+                        <TextBlock Classes="encabezado"
+                                   Text="Datos personales"
+                                   Margin="0,0,0,5"/>
+
+                        <Grid ColumnDefinitions="155,*"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
+                              RowSpacing="12"
+                              ColumnSpacing="10">
+
+                            <controles:EtiquetaCampo Grid.Row="0"
+                                                     Grid.ColumnSpan="2"
+                                                     Etiqueta="Nombre"
+                                                     TextoAyuda="Tu nombre"/>
+
+
+                            <controles:EtiquetaCampo Grid.Row="1"
+                                                     Grid.ColumnSpan="2"
+                                                     Etiqueta="Apellidos"
+                                                     TextoAyuda="Tus apellidos"/>
+
+
+                            <TextBlock Grid.Row="2"
+                                       Grid.Column="0"
+                                       Text="Fecha de nacimiento"/>
+
+                            <DatePicker Grid.Row="2"
+                                        Grid.Column="1"
+                                        HorizontalAlignment="Left"
+                                        Width="215"/>
+
+
+                            <controles:EtiquetaCampo Grid.Row="3"
+                                                     Grid.ColumnSpan="2"
+                                                     Etiqueta="Correo electrónico"
+                                                     TextoAyuda="Tu correo electrónico"/>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+
+                <!-- CURSO -->
+
+                <Border Background="{DynamicResource BrushTarjeta}"
+                        BorderBrush="#CFD8E2"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="18">
+
+                    <StackPanel Spacing="12">
+
+                        <TextBlock Classes="encabezado"
+                                   Text="Curso"
+                                   Margin="0,0,0,5"/>
+
+                        <Grid ColumnDefinitions="155,*"
+                              ColumnSpacing="10">
+
+                            <TextBlock Grid.Column="0"
+                                       Text="Curso"/>
+
+                            <ComboBox Grid.Column="1"
+                                      HorizontalAlignment="Stretch"
+                                      SelectedIndex="0">
+
+                                <ComboBoxItem>
+                                    1º Desarrollo de Aplicaciones Multiplataforma
+                                </ComboBoxItem>
+
+                                <ComboBoxItem>
+                                    2º Desarrollo de Aplicaciones Multiplataforma
+                                </ComboBoxItem>
+
+                                <ComboBoxItem>
+                                    1º Desarrollo de Aplicaciones Web
+                                </ComboBoxItem>
+
+                                <ComboBoxItem>
+                                    2º Desarrollo de Aplicaciones Web
+                                </ComboBoxItem>
+
+                            </ComboBox>
+
+                        </Grid>
+
+                        <Grid ColumnDefinitions="155,*"
+                              ColumnSpacing="10">
+
+                            <TextBlock Grid.Column="0"
+                                       Text="Modalidad"/>
+
+                            <StackPanel Grid.Column="1"
+                                        Orientation="Horizontal">
+
+                                <RadioButton Content="Presencial"
+                                             GroupName="Modalidad"
+                                             IsChecked="True"/>
+
+                                <RadioButton Content="Online"
+                                             GroupName="Modalidad"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+
+                <!-- PREFERENCIAS -->
+
+                <Border Background="{DynamicResource BrushTarjeta}"
+                        BorderBrush="#CFD8E2"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="18">
+
+                    <StackPanel Spacing="12">
+
+                        <TextBlock Classes="encabezado"
+                                   Text="Preferencias"
+                                   Margin="0,0,0,5"/>
+
+                        <Grid ColumnDefinitions="155,*"
+                              ColumnSpacing="10">
+
+                            <TextBlock Grid.Column="0"
+                                       Text="Intereses"/>
+
+                            <Grid Grid.Column="1"
+                                  ColumnDefinitions="*,*,*"
+                                  RowDefinitions="Auto,Auto">
+
+                                <CheckBox Grid.Row="0"
+                                          Grid.Column="0"
+                                          Content="Programación"
+                                          IsChecked="True"/>
+
+                                <CheckBox Grid.Row="0"
+                                          Grid.Column="1"
+                                          Content="Diseño"
+                                          IsChecked="True"/>
+
+                                <CheckBox Grid.Row="0"
+                                          Grid.Column="2"
+                                          Content="Bases de datos"/>
+
+                                <CheckBox Grid.Row="1"
+                                          Grid.Column="0"
+                                          Content="Redes"/>
+
+                                <CheckBox Grid.Row="1"
+                                          Grid.Column="1"
+                                          Content="Móvil"/>
+
+                                <CheckBox Grid.Row="1"
+                                          Grid.Column="2"
+                                          Content="Videojuegos"/>
+
+                            </Grid>
+
+                        </Grid>
+
+
+                        <Grid ColumnDefinitions="155,*"
+                              ColumnSpacing="10">
+
+                            <TextBlock Grid.Column="0"
+                                       Text="Nivel (1 a 5)"/>
+
+                            <StackPanel Grid.Column="1"
+                                        Spacing="3">
+
+                                <Slider Minimum="1"
+                                        Maximum="5"
+                                        Value="3"
+                                        TickFrequency="1"
+                                        IsSnapToTickEnabled="True"/>
+
+                                <Grid ColumnDefinitions="*,*,*,*,*">
+
+                                    <TextBlock Grid.Column="0"
+                                               Text="1 = principiante"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource BrushTexto}"/>
+
+                                    <TextBlock Grid.Column="4"
+                                               Text="5 = avanzado"
+                                               FontSize="12"
+                                               Foreground="{DynamicResource BrushTexto}"
+                                               HorizontalAlignment="Right"/>
+
+                                </Grid>
+
+                            </StackPanel>
+
+                        </Grid>
+
+
+                        <TextBlock Text="Aceptaciones"
+                                   FontWeight="SemiBold"
+                                   Margin="0,8,0,0"/>
+
+                        <CheckBox Content="Acepto las políticas de privacidad."/>
+
+                        <CheckBox Content="Acepto recibir comunicaciones del centro."/>
+
+                    </StackPanel>
+
+                </Border>
+
+
+                <!-- OBSERVACIONES -->
+
+                <Border Background="{DynamicResource BrushTarjeta}"
+                        BorderBrush="#CFD8E2"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="18">
+
+                    <StackPanel Spacing="12">
+
+                        <TextBlock Classes="encabezado"
+                                   Text="Observaciones"
+                                   Margin="0,0,0,5"/>
+
+                        <TextBox Watermark="Escribe aquí tus observaciones..."
+                                 MinHeight="90"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalContentAlignment="Top"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+
+        <!-- BOTONES FIJOS INFERIORES -->
+
+        <Border Grid.Row="2"
+                Background="{DynamicResource BrushTarjeta}"
+                BorderBrush="#CFD8E2"
+                BorderThickness="0,1,0,0"
+                Padding="20,10">
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Spacing="10">
+
+                <Button Content="Limpiar"
+                        Background="{DynamicResource BrushFondo}"
+                        Foreground="{DynamicResource BrushTexto}"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        BorderBrush="#CCCCCC"/>
+
+                <Button Classes="primario"
+                        Content="Enviar"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</Window>
